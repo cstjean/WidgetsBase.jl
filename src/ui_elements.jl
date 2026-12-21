@@ -25,13 +25,7 @@ struct NumberInput{T <: Real} <: AbstractWidget{T}
 end
 
 function NumberInput(value::Real; kw...)
-    attrs = Dict{Symbol, Any}(kw)
-    T = typeof(value)
-    for key in (:step, :min, :max)
-        attr = get(attrs, key, value)
-        attr isa Real && (T = promote_type(T, typeof(attr)))
-    end
-    return NumberInput{T}(Observable(convert(T, value)), attrs)
+    return NumberInput{typeof(value)}(Observable(value), Dict{Symbol, Any}(kw))
 end
 
 struct Slider{T <: AbstractRange, ET} <: AbstractWidget{T}
