@@ -28,6 +28,10 @@ function NumberInput(value::Real; kw...)
     return NumberInput(Observable(value), Dict{Symbol, Any}(kw))
 end
 
+function NumberInput{T}(value::Real; kw...) where {T <: Real}
+    return NumberInput{T}(Observable(convert(T, value)), Dict{Symbol, Any}(kw))
+end
+
 struct Slider{T <: AbstractRange, ET} <: AbstractWidget{T}
     range::Observable{T}
     value::Observable{ET}

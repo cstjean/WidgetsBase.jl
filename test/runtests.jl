@@ -12,6 +12,7 @@ using Test
     @test number_input[] === 66.0
     number_input = NumberInput(66)
     @test number_input[] === 66
+    @test NumberInput{Float64}(4)[] === 4.0
     rslider = RangeSlider(1:100; value=[10, 80])
     @test rslider[] == [10, 80]
 
