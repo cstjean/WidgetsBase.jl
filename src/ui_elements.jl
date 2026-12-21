@@ -25,7 +25,7 @@ struct NumberInput{T <: Real} <: AbstractWidget{T}
 end
 
 function NumberInput(value::Real; kw...)
-    return NumberInput{typeof(value)}(Observable(value), Dict{Symbol, Any}(kw))
+    return NumberInput(Observable(value), Dict{Symbol, Any}(kw))
 end
 
 struct Slider{T <: AbstractRange, ET} <: AbstractWidget{T}
