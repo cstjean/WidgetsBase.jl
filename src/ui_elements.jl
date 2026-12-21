@@ -24,17 +24,24 @@ struct NumberInput{T <: Real} <: AbstractWidget{T}
     attributes::Dict{Symbol, Any}
 end
 
-function numberinput_type(value::Real, attrs)
-    attr_type(key) = begin
-        attr = get(attrs, key, value)
-        typeof(attr isa Real ? attr : value)
-    end
-    return promote_type(typeof(value), attr_type(:step), attr_type(:min), attr_type(:max))
-end
+"""
+    NumberInput(value::Real; kw...)
 
+Create a number input, promoting its value type with numeric `step`, `min`, and `max`.
+
+# Examples
+```jldoctest
+julia> NumberInput(1; step=0.5)[]
+1.0
+```
+"""
 function NumberInput(value::Real; kw...)
     attrs = Dict{Symbol, Any}(kw)
-    T = numberinput_type(value, attrs)
+    T = typeof(value)
+    for key in (:step, :min, :max)
+        attr = get(attrs, key, value)
+        attr isa Real && (T = promote_type(T, typeof(attr)))
+    end
     return NumberInput{T}(Observable(convert(T, value)), attrs)
 end
 
